@@ -54,6 +54,13 @@ vim.opt.completeopt:remove("preview")
 vim.opt.nrformats:remove("octal")
 vim.opt.fileformats = "unix,dos,mac"
 
+-- macOS clipboard shortcuts
+vim.keymap.set("n", "<D-c>", '"+yy', { desc = "Copy line to system clipboard" })
+vim.keymap.set("v", "<D-c>", '"+y', { desc = "Copy selection to system clipboard" })
+vim.keymap.set({ "n", "v" }, "<D-v>", '"+p', { desc = "Paste from system clipboard" })
+vim.keymap.set("i", "<D-v>", "<C-r>+", { desc = "Paste from system clipboard" })
+vim.keymap.set("c", "<D-v>", "<C-r>+", { desc = "Paste from system clipboard" })
+
 -- Encoding
 vim.opt.encoding = "utf-8"
 vim.opt.fileencoding = "utf-8"
